@@ -1,0 +1,25 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: remoteward-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: remoteward-worker
+  template:
+    metadata:
+      labels:
+        app: remoteward-worker
+    spec:
+      containers:
+        - name: worker
+          image: remoteward-worker:latest
+          imagePullPolicy: Never
+          env:
+            - name: REDIS_URL
+              value: redis://redis:6379
+          envFrom:
+            - secretRef:
+                name: remoteward-secrets
